@@ -72,7 +72,7 @@ SiPh - silicon photonics
 
 OpenMP
 
-Python - is not suitable for multi threading. but can be used for multiprocessing.
+Python - is not suitable for multi threading. but can be used for multiprocessing. we can overcome this by writing a c code and integrate it with python. example : Numpy.
 
 ## Day 2 (June 4)
 
@@ -103,4 +103,34 @@ data constructs - helps us in data management.
  - we add data directives where it helps. 
     Think: when should I move data between host and GPU?  Think how you would do it by hand, then determine which data clauses will implement that plan.  
     Hint: you may find it helpful to ignore the output at first and just concentrate on getting  the solution to converge quickly (at 3372 steps).  Then worry about updating the printout.
- - 
+ - Temperature is creating its data so we can create a temp variable in gpu 
+   #pragma acc data copy(Temperature_last), create(temperatuure) 
+ - temperature is needed for every iteration to host so we get that doe by below statement
+   #pragma acc update host(temperature)
+ - difference between updatehost and copyout : copyout will happen at end of the region, update allows us to copyout the value at anytime.
+
+
+-> Latest happennings in Data Management
+- Unified memory
+  GPU and CPU have an extra memory that is specifically for data reducing the dependency
+- NVlink 
+
+-> General Principles : how to approach a code
+  - Nested for/do loops are best for parallelization 
+  - Iterations of loops must be independent of each other
+  - Data regions should avoid wasted transfers 
+  - Various other annoying things can interfere with accelerated regions 
+->  
+
+
+### Advance OpenACC
+
+-> GPU uses 
+-> Parallel Regions vs Kernels
+ - in Kernals : 
+ - in parallels : 
+-> GPUs are not CPUs
+
+-> Data affinity
+
+   data 
