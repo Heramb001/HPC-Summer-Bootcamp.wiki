@@ -74,3 +74,33 @@ OpenMP
 
 Python - is not suitable for multi threading. but can be used for multiprocessing.
 
+## Day 2 (June 4)
+
+### Introduction to OpenACC
+
+-> Multiple cores - pthreads, Using OpenMP, if we have a GPU attached with the system we can leverage the GPU performance by using OpenACC 
+-> c and fortran are commonly used languages for scientific high performance computing, fortran has more high hand over C
+-> openACC deals with GPUs, use CUDA to program in openACC for lowlevel
+-> Advantages 
+ - performance portable
+ - incremental, as it is directive based.
+
+-> OpenACC compilers - PGI, Cray, CAPS and GCC (PGI is a free compiler)
+-> openACC directives
+ - kernels(a parallel routine to run on the GPU)
+   syntax : #pragma acc kernels -- starts executing the code below the instruction in parallel. 
+-> issues to look for
+ - Data dependencies in loop.
+ - Data movement.
+-> simply using kernel directive to parallelize the code will yield a solution that actually reduces the speedup.
+-> by activating the profiler(export PGI_ACC_TIME = 1) we get to see that it takes more time in copyin and copyout transfers which is because of a PCI bus, the memory speeds actually decrease because of the bus. we can see that this transer happens 4 times in one iteration of the wild loop.
+
+-> Data management is the Optimization solution for this situation.  
+data constructs - helps us in data management.
+ - we create data regions that actually gets copied to the GPU from HOST.
+ - example : copy() - copies into GPU and at the end the data is copied back to CPU which overwrites any values that are previously stored.
+ - data regions are different than compute regions.
+ - we add data directives where it helps. 
+    Think: when should I move data between host and GPU?  Think how you would do it by hand, then determine which data clauses will implement that plan.  
+    Hint: you may find it helpful to ignore the output at first and just concentrate on getting  the solution to converge quickly (at 3372 steps).  Then worry about updating the printout.
+ - 
