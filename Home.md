@@ -181,6 +181,7 @@ Note : MPI starts 8 serial programs rather than 8 parallel threads. so there is 
 -> master slave paradigm is a common way of organizing the MPI code.
 
 -> Routines in  MPI
+   
    MPI_INIT - 
 
    MPI_COMM_RANK - tells each pe_num which process_number is the code working on
@@ -207,3 +208,23 @@ Note : MPI starts 8 serial programs rather than 8 parallel threads. so there is 
 
    - MPI_Reduce() - allows us to do this loop with one command.  However, it can be used for more than just adding numbers.  Other common operations are mins and maxes, but there are plenty more. 
 
+
+### Applying MPI to Laplace problem
+
+-> we use Domain decomposition where we take the whole data and break them into pieces.
+
+-> donot copy the entire data to every processor.
+
+-> domain decomposition can be done in different ways, here we discuss 3 ways and pro's and con's of each method.
+
+ - Domain Decomposition 1
+
+ - Domain Decomposition 2
+
+ - Domain Decomposition 3 (HALO technique)
+
+   - sending multiple elements
+
+   - Array Ordering
+
+ 
