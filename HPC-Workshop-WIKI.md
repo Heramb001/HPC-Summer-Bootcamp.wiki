@@ -245,10 +245,59 @@ Note : MPI starts 8 serial programs rather than 8 parallel threads. so there is 
 
 ### Advanced MPI
 
+-> user defined datatypes
+
+-> Dynamic Memory
+
+-> Collective Communication 
+  
+  - Scatter : 
+
+  - Gather : 
+
+  - Advanced Reduce : 
+
+  - Neighborhood collectives : 
+
+  - Basic Non-Blocking Routines : 
+
+  - Parallel IO
+
+    MPI IO - is not preferred to use, so please consider as it bottlenecks the performance while copying files. 
+
+
 ### Outro to Parallel Computing
+
+-> weak scaling 
+
+-> strong scaling
+
+-> Amdahl's law
+
+-> Message Passing - MPI in particular
+
+   Pros
+
+⚫ Has been around a longtime (~20 years inc. PVM) 
+⚫ Dominant 
+⚫ Will be around a longtime (on all new platforms/roadmaps) 
+⚫ Lots of libraries 
+⚫ Lots of algorithms 
+⚫ Very scalable (100K+ cores right now) 
+⚫ Portable 
+⚫ Works with hybrid models 
+⚫ We teach MPI in two days also 
+⚫ This is the only route to massive scalability today!
+
+Cons
+
+⚫ Lower level means more detail for the coder 
+⚫ Debugging requires more attention to detail 
+⚫ Domain decomposition and memory management must be explicit 
+⚫ Students leaving our MPI workshop may face months of work before they are able to actually run their production code ⚫ Development usually requires a “start from scratch” approach
 
 ### Parallel Tools
 
 ### Hybrid Computing
-
+OpenMP + OpenACC + MPI
 
