@@ -227,4 +227,28 @@ Note : MPI starts 8 serial programs rather than 8 parallel threads. so there is 
 
    - Array Ordering
 
- 
+## Day 4 (June 6) 
+
+### Solving the Laplace solution using MPI
+
+-> Things to look for
+   
+   -> Beware of deadlocks.
+   
+      - Cascade Messages
+
+   -> running to convergence
+
+      - Scaling off the node will typically be much better than scaling on the node for a well written problem of this type run at normal scale.
+
+-> Data Decomposition
+
+### Advanced MPI
+
+### Outro to Parallel Computing
+
+### Parallel Tools
+
+### Hybrid Computing
+
+
